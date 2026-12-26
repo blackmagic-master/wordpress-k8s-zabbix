@@ -1,0 +1,11 @@
+secretGenerator:
+- name: mysql-pass
+  literals:
+  - password=YOUR_PASSWORD
+resources:
+  - db_pvc.yaml
+  - db_deployment.yaml
+  - db_svc.yaml
+  - wordpress_pvc.yaml
+  - wordpress_deployment.yaml
+  - wordpress_svc.yaml

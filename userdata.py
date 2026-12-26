@@ -142,6 +142,15 @@ def wordpress_deployment():
                 env=env
     )
 
+    run(
+                ["git", "clone", "https://github.com/blackmagic-master/wordpress-k8s-zabbix.git"],
+                env=env
+    )
+
+    run(
+                ["kubectl", "apply", "-k", "wordpress-k8s-zabbix/kubernetes"],
+                env=env
+    )
 
 def main():
     try:
