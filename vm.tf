@@ -18,9 +18,9 @@ resource "aws_instance" "wordpress_vm" {
   ami             = data.aws_ami.ubuntu.id
   instance_type   = var.instance_type
   subnet_id       = aws_subnet.public.id
-  security_groups = [aws_security_group.minikube.id]
+  security_groups = [aws_security_group.wordpress_sg.id]
   key_name        = aws_key_pair.wordpress_key.key_name
-  user_data       = file("userdata.sh")
+  user_data       = file("userdata.py")
   root_block_device {
     volume_size = 20
   }
