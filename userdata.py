@@ -12,19 +12,24 @@ HOME = Path("/home/ubuntu")
 KUBECONFIG = HOME / ".kube/config"
 
 TMP = Path("/tmp")
-
+ERROR = TMP / "error.log"
 
 def run(command, check=True, **kwargs):
     """Execute a shell command."""
     print(f"\n>>> {' '.join(map(str, command))}")
 
-    subprocess.run(
-        command,
-        check=check,
-        **kwargs
-    )
+    try:
+        subprocess.run(
+            command,
+            check=check,
+            **kwargs
+        )
+    except subprocess.CalledProcessError as error:
+        with open(ERROR, "a") as f:
+            f.write(f"Command failed: {error}\n")
+        raise
 
-
+    
 def download(url, destination):
     """Download a file."""
     print(f"\nDownloading {url}")
@@ -129,6 +134,8 @@ def start_minikube():
 
 def wordpress_deployment():
     print("\nDeploying WordPress...")
+    env = os.environ.copy()
+    env["KUBECONFIG"] = str(KUBECONFIG)
 
     run(
                 ["kubectl", "create", "namespace", "wordpress"],
