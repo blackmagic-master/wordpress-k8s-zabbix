@@ -118,19 +118,11 @@ def start_minikube():
         "sudo", "-u", USER, "-H",
         "minikube", "start",
         "--driver=docker",
-        "--force-systemd",
-        "--listen-address=0.0.0.0",
-        "--ports=80:80",
-        "--ports=443:443"
+        "--force-systemd"
     ])
 
     env = os.environ.copy()
     env["KUBECONFIG"] = str(KUBECONFIG)
-
-    run(
-        ["minikube", "addons", "enable", "ingress"],
-        env=env
-    )
 
 def wordpress_deployment():
     print("\nDeploying WordPress...")
@@ -150,6 +142,11 @@ def wordpress_deployment():
     run(
                 ["kubectl", "apply", "-k", "wordpress-k8s-zabbix/kubernetes"],
                 env=env
+    )
+
+    run(
+        ["minikube", "addons", "enable", "ingress"],
+        env=env
     )
 
 def main():
