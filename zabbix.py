@@ -60,9 +60,16 @@ def install_docker():
         "sudo", "usermod", "-aG", "docker", USER
     ])
 
+def configure_zabbix():
+    print("\nConfiguring Zabbix...")
+
+    run(["sudo", "docker", "compose", "-f", "docker-compose.yml", "up", "-d"])
+
+
 def main():
     try:
         install_docker()
+        configure_zabbix()
 
         print("\nProvisioning completed successfully!")
 
