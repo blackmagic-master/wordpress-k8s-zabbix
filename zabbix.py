@@ -62,6 +62,7 @@ def install_docker():
 
 def configure_zabbix():
     print("\nConfiguring Zabbix...")
+    run(["sudo", "cd", "/tmp"])
     run(["sudo", "git", "clone", "https://github.com/blackmagic-master/wordpress-k8s-zabbix.git"])
     run(["sudo", "docker", "compose", "-f", "wordpress-k8s-zabbix/zabbix/docker-compose.yml", "up", "-d"])
 
