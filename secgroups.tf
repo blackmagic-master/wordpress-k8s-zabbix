@@ -23,7 +23,7 @@ resource "aws_vpc_security_group_ingress_rule" "ssh" {
 
   security_group_id = aws_security_group.wordpress_sg.id
   description       = "SSH"
-  cidr_ipv4         = each.value
+  cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
   from_port         = 22
   to_port           = 22
@@ -56,7 +56,7 @@ resource "aws_vpc_security_group_egress_rule" "all_out_zabbix" {
 resource "aws_vpc_security_group_ingress_rule" "zabbix_web" {
   security_group_id = aws_security_group.zabbix_sg.id
   description       = "HTTP"
-  cidr_ipv4         = each.value
+  cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
   from_port         = 80
   to_port           = 80
