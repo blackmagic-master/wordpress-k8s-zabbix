@@ -145,6 +145,22 @@ def wordpress_deployment():
     )
 
     run(
+        ["sudo", "apt-get", "install", "-y", "socat"],
+        env=env
+    )
+
+    run(
+        ["sudo",
+         "-u",
+         "root",
+         "socat",
+         "TCP-LISTEN:80,fork,reuseaddr",
+         "TCP:$(sudo -u ubuntu minikube ip):80", "&"
+         ],
+        env=env
+    )
+
+    run(
         ["minikube", "addons", "enable", "ingress"],
         env=env
     )
@@ -156,6 +172,7 @@ def main():
         install_minikube()
         cleanup()
         start_minikube()
+        wordpress_deployment()
 
         print("\nProvisioning completed successfully!")
 
