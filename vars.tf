@@ -49,5 +49,5 @@ variable "instance_type" {
 variable "instance_type_zabbix" {
   description = "EC2 instance type for Zabbix"
   type        = string
-  default     = "t3.micro"
+  default     = "t3.small"
 }
