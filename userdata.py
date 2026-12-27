@@ -165,8 +165,7 @@ def configure_zabbix_agent2():
 
     settings = {
         "Server": server_ip,
-        "ServerActive": server_ip,
-        "Hostname": "wordpress"
+        "ServerActive": server_ip
     }
 
     for key, value in settings.items():
@@ -246,10 +245,10 @@ def wordpress_deployment():
         env=env
     )
 
-    run(
-        ["minikube", "addons", "enable", "ingress"],
-        env=env
-    )
+    # run(
+    #     ["minikube", "addons", "enable", "ingress"],
+    #     env=env
+    # )
 
 def start_wordpress_proxy():
     print("\nWaiting for WordPress NodePort...")
@@ -328,6 +327,7 @@ def main():
         cleanup()
         start_minikube()
         wordpress_deployment()
+        start_wordpress_proxy()
         install_zabbix_agent2()
         configure_zabbix_agent2()
 
