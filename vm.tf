@@ -33,7 +33,7 @@ resource "aws_instance" "zabbix" {
   ami             = data.aws_ami.ubuntu.id
   instance_type   = var.instance_type_zabbix
   subnet_id       = aws_subnet.public.id
-  security_groups = [aws_security_group.wordpress_sg.id]
+  security_groups = [aws_security_group.zabbix_sg.id]
   key_name        = aws_key_pair.wordpress_key.key_name
   user_data       = file("zabbix.py")
   root_block_device {
