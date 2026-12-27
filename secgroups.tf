@@ -67,6 +67,15 @@ resource "aws_vpc_security_group_ingress_rule" "zabbix_port" {
   description       = "Zabbix"
   referenced_security_group_id = aws_security_group.wordpress_sg.id
   ip_protocol       = "tcp"
-  from_port         = 10051
+  from_port         = 10050
+  to_port           = 10051
+}
+
+resource "aws_vpc_security_group_ingress_rule" "zabbix_port_2" {
+  security_group_id = aws_security_group.wordpress_sg.id
+  description       = "Zabbix"
+  referenced_security_group_id = aws_security_group.zabbix_sg.id
+  ip_protocol       = "tcp"
+  from_port         = 10050
   to_port           = 10051
 }

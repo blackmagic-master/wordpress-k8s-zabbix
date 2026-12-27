@@ -27,6 +27,17 @@ resource "aws_instance" "wordpress_vm" {
   tags = {
     Name = "wordpress_vm"
   }
+  provisioner "remote-exec" {
+    inline = [
+      "sudo bash -c 'cat > /opt/server_ip <<EOF\n${aws_instance.wordpress_vm.private_ip}\nEOF'"
+    ]
+    connection {
+      type        = "ssh"
+      user        = "ubuntu"
+      host        = self.public_ip
+      private_key = tls_private_key.wordpress_key.private_key_pem
+    }
+  }
 }
 
 resource "aws_instance" "zabbix" {
