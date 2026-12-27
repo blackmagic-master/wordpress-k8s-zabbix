@@ -29,7 +29,7 @@ resource "aws_instance" "wordpress_vm" {
   }
   provisioner "remote-exec" {
     inline = [
-      "sudo bash -c 'cat > /opt/server_ip <<EOF\n${aws_instance.wordpress_vm.private_ip}\nEOF'"
+      "sudo bash -c 'cat > /opt/server_ip <<EOF\n${aws_instance.zabbix.private_ip}\nEOF'"
     ]
     connection {
       type        = "ssh"
