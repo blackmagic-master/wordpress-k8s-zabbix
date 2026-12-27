@@ -45,3 +45,9 @@ variable "instance_type" {
   type        = string
   default     = "c7i-flex.large"
 }
+
+variable "instance_type_zabbix" {
+  description = "EC2 instance type for Zabbix"
+  type        = string
+  default     = "t3.micro"
+}

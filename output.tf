@@ -12,3 +12,8 @@ output "key_pair_name" {
   description = "Use this to reference the key pair"
   value       = aws_key_pair.wordpress_key.key_name
 }
+
+output "zabbix_url" {
+  description = "URL for Zabbix monitoring interface"
+  value = "https://${aws_instance.zabbix.public_ip}"
+}
