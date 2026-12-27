@@ -54,8 +54,6 @@ resource "aws_vpc_security_group_egress_rule" "all_out_zabbix" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "zabbix_web" {
-  for_each = toset(var.ssh_allowed_cidrs)
-
   security_group_id = aws_security_group.zabbix_sg.id
   description       = "HTTP"
   cidr_ipv4         = each.value
@@ -65,12 +63,10 @@ resource "aws_vpc_security_group_ingress_rule" "zabbix_web" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "zabbix_port" {
-  for_each = toset(var.ssh_allowed_cidrs)
-
   security_group_id = aws_security_group.zabbix_sg.id
   description       = "Zabbix"
+  referenced_security_group_id = aws_security_group.wordpress_sg.id
   ip_protocol       = "tcp"
   from_port         = 10051
   to_port           = 10051
-  security_group_rule_id = aws_security_group.wordpress_sg.id
 }
