@@ -8,6 +8,16 @@ resource "aws_security_group" "wordpress_sg" {
   }
 }
 
+resource "aws_security_group" "zabbix_sg" {
+  name        = "${var.project_name}-zabbix-sg"
+  description = "Allow SSH and HTTP/HTTPS access to the zabbix server"
+  vpc_id      = aws_vpc.main.id
+
+  tags = {
+    Name = "${var.project_name}-zabbix-sg"
+  }
+}
+
 resource "aws_vpc_security_group_ingress_rule" "ssh" {
   for_each = toset(var.ssh_allowed_cidrs)
 
@@ -34,4 +44,33 @@ resource "aws_vpc_security_group_egress_rule" "all_out" {
   description       = "Allow all outbound traffic"
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
+}
+
+resource "aws_vpc_security_group_egress_rule" "all_out_zabbix" {
+  security_group_id = aws_security_group.zabbix_sg.id
+  description       = "Allow all outbound traffic"
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "zabbix_web" {
+  for_each = toset(var.ssh_allowed_cidrs)
+
+  security_group_id = aws_security_group.zabbix_sg.id
+  description       = "HTTP"
+  cidr_ipv4         = each.value
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+}
+
+resource "aws_vpc_security_group_ingress_rule" "zabbix_port" {
+  for_each = toset(var.ssh_allowed_cidrs)
+
+  security_group_id = aws_security_group.zabbix_sg.id
+  description       = "Zabbix"
+  ip_protocol       = "tcp"
+  from_port         = 10051
+  to_port           = 10051
+  security_group_rule_id = aws_security_group.wordpress_sg.id
 }
